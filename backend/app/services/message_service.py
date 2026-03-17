@@ -1,12 +1,13 @@
-from datetime import UTC, datetime
+# -*- coding: utf-8 -*-
 
-from bson import ObjectId
+from datetime import UTC, datetime
 
 from app.agents.base import AgentPort
 from app.channels.base import ChannelPort
 from app.database import get_db
 from app.domain.enums import MessageDirection
 from app.domain.models import Message
+from bson import ObjectId
 
 
 class MessageService:
@@ -28,7 +29,7 @@ class MessageService:
 
         if thread_doc is None:
             thread_result = await db.threads.insert_one({
-                "channel_type": str(inbound.channel_type),
+                "channel_type": inbound.channel_type.value,
                 "created_at": datetime.now(UTC),
                 "updated_at": datetime.now(UTC),
                 "messages_count": 0,

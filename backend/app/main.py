@@ -1,9 +1,10 @@
+# -*- coding: utf-8 -*-
+
 from contextlib import asynccontextmanager
 
+from app.database import close_db, connect_db
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from app.database import close_db, connect_db
 
 
 @asynccontextmanager
@@ -32,6 +33,8 @@ async def health():
 # Import and register routers after app creation to avoid circular imports
 from app.channels.api.router import router as api_channel_router  # noqa: E402
 from app.routes.threads import router as threads_router  # noqa: E402
+from app.channels.websocket.router import router as websocket_router  # noqa: E402
 
 app.include_router(api_channel_router)
 app.include_router(threads_router)
+app.include_router(websocket_router)

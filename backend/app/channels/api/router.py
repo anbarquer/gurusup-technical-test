@@ -1,14 +1,18 @@
+# -*- coding: utf-8 -*-
+
 from fastapi import APIRouter
 from pydantic import BaseModel
 
 from app.agents.simple.agent import SimpleAgent
+from app.agents.simple.mock import MockAgent
+
 from app.channels.api.adapter import APIChannelAdapter
 from app.services.message_service import MessageService
 
 router = APIRouter(prefix="/api/channels/api", tags=["API Channel"])
 
 channel = APIChannelAdapter()
-agent = SimpleAgent()
+agent = MockAgent()
 service = MessageService(channel=channel, agent=agent)
 
 
